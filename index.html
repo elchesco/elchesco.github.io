@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Franchesco "Chesco" Romero — comunidad y plataformas para el talento tech de LATAM</title>
+    <meta
+      name="description"
+      content="Construyo The Guild IT, dirijo el AWS User Group Jalisco y escribo sobre ingeniería real. Backend, infraestructura y comunidad."
+    />
+    <meta name="author" content="Franchesco Romero" />
+    <meta name="theme-color" content="#0a0c11" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Franchesco 'Chesco' Romero" />
+    <meta property="og:description" content="Comunidad y plataformas para el talento tech de LATAM." />
+    <meta property="og:url" content="https://elchesco.github.io" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
+    <style>
+      :root {
+        --bg: #07090e;
+        --surface: rgba(22, 26, 36, 0.55);
+        --line: rgba(120, 140, 175, 0.16);
+        --text: #eef1f7;
+        --muted: #99a3b7;
+        --gold: #e0ad5c;
+        --gold-2: #f2cf94;
+        --cyan: #6fd6e0;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+        min-height: 100vh;
+      }
+      a { color: inherit; text-decoration: none; }
+      .mono { font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace; }
+
+      /* layered backdrop: constellation canvas + mouse spotlight + grain */
+      #net { position: fixed; inset: 0; z-index: 0; }
+      .spotlight {
+        position: fixed; inset: 0; z-index: 1; pointer-events: none;
+        background: radial-gradient(440px circle at var(--mx, 50%) var(--my, 18%), rgba(224, 173, 92, 0.10), transparent 70%);
+        transition: background 0.18s ease;
+      }
+      .vignette {
+        position: fixed; inset: 0; z-index: 1; pointer-events: none;
+        background: radial-gradient(120% 80% at 50% -10%, rgba(60, 70, 100, 0.25) 0%, transparent 55%),
+          linear-gradient(180deg, transparent 60%, rgba(0, 0, 0, 0.5) 100%);
+      }
+      .wrap { position: relative; z-index: 2; max-width: 980px; margin: 0 auto; padding: 0 22px; }
+
+      /* hero */
+      header { padding: clamp(70px, 14vh, 120px) 0 56px; text-align: center; }
+      .badge {
+        display: inline-flex; align-items: center; gap: 9px;
+        font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold);
+        border: 1px solid var(--line); border-radius: 999px; padding: 6px 15px;
+        margin-bottom: 26px; backdrop-filter: blur(6px);
+      }
+      .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); animation: pulse 2.4s ease-in-out infinite; }
+      @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+      h1 { font-size: clamp(38px, 8vw, 76px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 800; }
+      h1 .accent {
+        background: linear-gradient(115deg, var(--gold) 10%, var(--gold-2) 50%, var(--gold) 90%);
+        background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent;
+        animation: shine 6s linear infinite;
+      }
+      @keyframes shine { to { background-position: 200% center; } }
+      .role { margin-top: 18px; font-size: clamp(15px, 2.6vw, 20px); color: var(--muted); min-height: 1.6em; }
+      .role b { color: var(--gold-2); font-weight: 600; }
+      .caret { color: var(--gold); animation: blink 1s steps(1) infinite; }
+      @keyframes blink { 50% { opacity: 0; } }
+      .lede { margin: 16px auto 0; max-width: 560px; font-size: clamp(15px, 2.2vw, 17px); color: var(--muted); }
+      .cta { margin-top: 32px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 11px;
+        font-weight: 600; font-size: 14px; border: 1px solid var(--line); backdrop-filter: blur(6px);
+        transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+      }
+      .btn:hover { transform: translateY(-2px); }
+      .btn-gold {
+        background: linear-gradient(120deg, var(--gold), var(--gold-2)); color: #1a1206; border-color: transparent;
+        box-shadow: 0 8px 26px -10px rgba(224, 173, 92, 0.7);
+      }
+      .btn-gold:hover { box-shadow: 0 12px 34px -8px rgba(224, 173, 92, 0.9); }
+      .btn-ghost:hover { border-color: var(--gold); color: var(--gold-2); }
+
+      /* cards */
+      .grid { display: grid; gap: 18px; perspective: 1000px; }
+      @media (min-width: 760px) { .grid { grid-template-columns: 1fr 1fr; } .card.feature { grid-column: span 2; } }
+      .card {
+        position: relative; border-radius: 18px; padding: 28px; background: var(--surface);
+        border: 1px solid var(--line); backdrop-filter: blur(14px); overflow: hidden;
+        transform-style: preserve-3d; transition: transform 0.2s ease, border-color 0.2s ease;
+      }
+      .card::before {
+        content: ""; position: absolute; inset: 0; border-radius: 18px; padding: 1px;
+        background: linear-gradient(130deg, rgba(224,173,92,0.5), transparent 40%, transparent 60%, rgba(111,214,224,0.35));
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity 0.25s ease;
+      }
+      .card:hover::before { opacity: 1; }
+      .card:hover { border-color: transparent; }
+      .card .glow {
+        position: absolute; width: 280px; height: 280px; border-radius: 50%; filter: blur(60px);
+        background: radial-gradient(circle, rgba(224,173,92,0.22), transparent 70%);
+        left: var(--gx, 50%); top: var(--gy, 0%); transform: translate(-50%, -50%);
+        opacity: 0; transition: opacity 0.3s ease; pointer-events: none;
+      }
+      .card:hover .glow { opacity: 1; }
+      .card > * { position: relative; }
+      .emoji { font-size: 32px; line-height: 1; display: inline-block; }
+      .eyebrow { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin: 14px 0 8px; }
+      .card h2 { font-size: 23px; font-weight: 800; letter-spacing: -0.01em; }
+      .card p { color: var(--muted); margin-top: 9px; font-size: 15px; }
+      .go { display: inline-flex; align-items: center; gap: 7px; margin-top: 18px; color: var(--gold-2); font-weight: 600; font-size: 14px; }
+      .go span { transition: transform 0.18s ease; }
+      .card:hover .go span { transform: translateX(4px); }
+      .feature h2 { font-size: 27px; }
+
+      /* reveal on scroll */
+      .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s ease, transform 0.6s ease; }
+      .reveal.in { opacity: 1; transform: none; }
+
+      footer {
+        position: relative; z-index: 2; border-top: 1px solid var(--line); margin-top: 46px;
+        padding: 34px 0 64px; text-align: center; color: var(--muted); font-size: 14px;
+      }
+      footer .links { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px; }
+      footer a { transition: color 0.15s ease; }
+      footer a:hover { color: var(--gold-2); }
+
+      @media (prefers-reduced-motion: reduce) {
+        #net { display: none; }
+        *, *::before { animation: none !important; transition: none !important; }
+        .reveal { opacity: 1; transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="net"></canvas>
+    <div class="spotlight"></div>
+    <div class="vignette"></div>
+
+    <div class="wrap">
+      <header>
+        <span class="badge reveal"><span class="dot"></span> Guadalajara · LATAM tech</span>
+        <h1 class="reveal">Franchesco <span class="accent">"Chesco"</span> Romero</h1>
+        <p class="role reveal mono"><span id="tw"></span><span class="caret">▌</span></p>
+        <p class="lede reveal">
+          Construyo plataformas y comunidad para el talento tech de
+          Latinoamérica. Backend, infra en AWS, y la gente que las usa.
+        </p>
+        <div class="cta reveal">
+          <a class="btn btn-gold" href="https://www.linkedin.com/in/elchesco/" target="_blank" rel="noopener">Conéctame en LinkedIn →</a>
+          <a class="btn btn-ghost" href="https://github.com/elchesco" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </header>
+
+      <main>
+        <div class="grid">
+          <article class="card feature reveal" data-tilt>
+            <div class="glow"></div>
+            <div class="emoji">🛡️</div>
+            <div class="eyebrow">Lo que estoy construyendo</div>
+            <h2>The Guild IT</h2>
+            <p>
+              El ecosistema que el talento tech latinoamericano merece: comunidad
+              y plataforma para conectar, crecer y encontrar mejores
+              oportunidades. Foro, mentorías, inteligencia salarial y más —
+              construido sobre AWS.
+            </p>
+            <a class="go" href="https://theguildit.io" target="_blank" rel="noopener">Visita theguildit.io <span>→</span></a>
+          </article>
+
+          <article class="card reveal" data-tilt>
+            <div class="glow"></div>
+            <div class="emoji">✍️</div>
+            <div class="eyebrow">Escribo</div>
+            <h2>Blog de ingeniería</h2>
+            <p>Notas reales de construir y operar: backend, infra, AWS, rendimiento y las decisiones detrás. Sin humo.</p>
+            <a class="go" href="https://dev.to/elchesco_" target="_blank" rel="noopener">Léeme en dev.to <span>→</span></a>
+          </article>
+
+          <article class="card reveal" data-tilt>
+            <div class="glow"></div>
+            <div class="emoji">🤝</div>
+            <div class="eyebrow">Dirijo</div>
+            <h2>AWS User Group Jalisco</h2>
+            <p>La comunidad de AWS en Jalisco: meetups, charlas y aprendizaje en la nube, presencial y abierto a todas las personas.</p>
+            <a class="go" href="https://www.meetup.com/amazon-web-services-jalisco/" target="_blank" rel="noopener">Únete en Meetup <span>→</span></a>
+          </article>
+        </div>
+      </main>
+    </div>
+
+    <footer>
+      <div class="links">
+        <a href="https://www.linkedin.com/in/elchesco/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://dev.to/elchesco_" target="_blank" rel="noopener">dev.to</a>
+        <a href="https://www.meetup.com/amazon-web-services-jalisco/" target="_blank" rel="noopener">AWS UG Jalisco</a>
+        <a href="https://theguildit.io" target="_blank" rel="noopener">The Guild IT</a>
+        <a href="https://github.com/elchesco" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div class="mono">© <span id="y"></span> Franchesco Romero · hecho con café en Guadalajara</div>
+    </footer>
+
+    <script>
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.getElementById("y").textContent = new Date().getFullYear();
+
+      // ── Mouse spotlight ──
+      addEventListener("pointermove", (e) => {
+        document.documentElement.style.setProperty("--mx", e.clientX + "px");
+        document.documentElement.style.setProperty("--my", e.clientY + "px");
+      });
+
+      // ── Typewriter rotating roles ──
+      (function () {
+        const el = document.getElementById("tw");
+        const words = ["builder", "founder de The Guild IT", "AWS Community Lead", "backend & infra", "Jalisco, MX"];
+        if (reduce) { el.textContent = words[1]; return; }
+        let w = 0, i = 0, del = false;
+        (function tick() {
+          const word = words[w];
+          el.textContent = word.slice(0, i);
+          if (!del && i < word.length) i++;
+          else if (del && i > 0) i--;
+          else if (!del && i === word.length) { del = true; setTimeout(tick, 1400); return; }
+          else { del = false; w = (w + 1) % words.length; }
+          setTimeout(tick, del ? 38 : 70);
+        })();
+      })();
+
+      // ── Reveal on scroll ──
+      const io = new IntersectionObserver(
+        (es) => es.forEach((e) => e.isIntersecting && e.target.classList.add("in")),
+        { threshold: 0.15 }
+      );
+      document.querySelectorAll(".reveal").forEach((el, i) => {
+        el.style.transitionDelay = Math.min(i * 70, 420) + "ms";
+        io.observe(el);
+      });
+
+      // ── Card 3D tilt + glow follow ──
+      document.querySelectorAll("[data-tilt]").forEach((card) => {
+        card.addEventListener("pointermove", (e) => {
+          const r = card.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+          card.style.setProperty("--gx", px * 100 + "%");
+          card.style.setProperty("--gy", py * 100 + "%");
+          if (!reduce)
+            card.style.transform = `rotateY(${(px - 0.5) * 7}deg) rotateX(${(0.5 - py) * 7}deg) translateZ(0)`;
+        });
+        card.addEventListener("pointerleave", () => (card.style.transform = ""));
+      });
+
+      // ── Constellation background ──
+      (function () {
+        if (reduce) return;
+        const c = document.getElementById("net"), ctx = c.getContext("2d");
+        let w, h, dpr, nodes, mouse = { x: -999, y: -999 };
+        function size() {
+          dpr = Math.min(devicePixelRatio || 1, 2);
+          w = c.width = innerWidth * dpr; h = c.height = innerHeight * dpr;
+          c.style.width = innerWidth + "px"; c.style.height = innerHeight + "px";
+          const count = Math.min(90, Math.floor((innerWidth * innerHeight) / 16000));
+          nodes = Array.from({ length: count }, () => ({
+            x: Math.random() * w, y: Math.random() * h,
+            vx: (Math.random() - 0.5) * 0.25 * dpr, vy: (Math.random() - 0.5) * 0.25 * dpr,
+          }));
+        }
+        size();
+        addEventListener("resize", size);
+        addEventListener("pointermove", (e) => { mouse.x = e.clientX * dpr; mouse.y = e.clientY * dpr; });
+        const LINK = 130, LINK2 = 1, MOUSE = 200;
+        function frame() {
+          ctx.clearRect(0, 0, w, h);
+          const lk = LINK * dpr, mk = MOUSE * dpr;
+          for (const n of nodes) {
+            n.x += n.vx; n.y += n.vy;
+            if (n.x < 0 || n.x > w) n.vx *= -1;
+            if (n.y < 0 || n.y > h) n.vy *= -1;
+            const dxm = n.x - mouse.x, dym = n.y - mouse.y, dm = Math.hypot(dxm, dym);
+            if (dm < mk) { n.x += (dxm / dm) * 0.6; n.y += (dym / dm) * 0.6; }
+          }
+          for (let i = 0; i < nodes.length; i++) {
+            for (let j = i + 1; j < nodes.length; j++) {
+              const a = nodes[i], b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+              if (d < lk) {
+                ctx.strokeStyle = `rgba(224,173,92,${(1 - d / lk) * 0.22})`;
+                ctx.lineWidth = LINK2 * dpr;
+                ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+              }
+            }
+          }
+          for (const n of nodes) {
+            const near = Math.hypot(n.x - mouse.x, n.y - mouse.y) < mk;
+            ctx.fillStyle = near ? "rgba(242,207,148,0.95)" : "rgba(224,173,92,0.55)";
+            ctx.beginPath(); ctx.arc(n.x, n.y, (near ? 2.3 : 1.5) * dpr, 0, 6.283); ctx.fill();
+          }
+          requestAnimationFrame(frame);
+        }
+        frame();
+      })();
+    </script>
+  </body>
+</html>
